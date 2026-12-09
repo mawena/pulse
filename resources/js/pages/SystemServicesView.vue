@@ -64,7 +64,7 @@ useRealtime({
             :subtitle="`${counts.total} unités systemd — ${counts.running} actives, ${counts.failed} en échec`"
             icon="mdi-cog-outline"
         >
-            <v-btn prepend-icon="mdi-refresh" variant="tonal" :loading="loading" @click="fetchServices">
+            <v-btn prepend-icon="mdi-refresh" variant="outlined" :loading="loading" @click="fetchServices">
                 Rafraîchir
             </v-btn>
         </PageHeader>

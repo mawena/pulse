@@ -63,7 +63,7 @@ onMounted(fetchLogs);
             subtitle="Journal en lecture seule des actions système"
             icon="mdi-clipboard-text-clock-outline"
         >
-            <v-btn prepend-icon="mdi-refresh" variant="tonal" :loading="loading" @click="fetchLogs">
+            <v-btn prepend-icon="mdi-refresh" variant="outlined" :loading="loading" @click="fetchLogs">
                 Rafraîchir
             </v-btn>
         </PageHeader>
