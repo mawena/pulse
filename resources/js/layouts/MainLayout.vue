@@ -131,7 +131,7 @@ async function handleLogout() {
                 ? `Temps réel WebSocket — dernière mesure à ${lastUpdate}`
                 : `Mode dégradé (polling HTTP) — dernière mesure à ${lastUpdate}`"
         >
-            <span class="live-dot" :style="metrics.transport === 'polling' ? 'background:#FFB454' : ''" />
+            <span class="live-dot" :class="{ 'is-degraded': metrics.transport === 'polling' }" />
             <span class="text-caption text-medium-emphasis font-data">
                 {{ metrics.transport === 'ws' ? 'LIVE' : 'POLL' }} · {{ lastUpdate }}
             </span>
@@ -152,7 +152,7 @@ async function handleLogout() {
                 <v-list-item :title="auth.user?.name" :subtitle="auth.user?.email">
                     <template #prepend>
                         <v-avatar color="primary" size="36">
-                            <span class="text-caption font-weight-bold" style="color:#06251F">{{ initials }}</span>
+                            <span class="text-caption font-weight-bold">{{ initials }}</span>
                         </v-avatar>
                     </template>
                 </v-list-item>

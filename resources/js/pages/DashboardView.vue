@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue';
+import { useTheme } from 'vuetify';
 import ApexChart from '@/components/ApexChart.vue';
 import PageHeader from '@/components/PageHeader.vue';
 import { useMetricsStore } from '@/stores/metrics';
@@ -9,67 +10,80 @@ import { formatBytes, formatRate, formatUptime } from '@/lib/format';
 // le dashboard se contente de lire le store.
 const metrics = useMetricsStore();
 
-const snap = computed(() => metrics.snapshot);
+const snap =// Charte « Graphite » : séries à l'encre et en gris, aplats légers, sans
+// dégradé ; les couleurs suivent le thème actif (clair ou sombre).
+const theme = useTheme();
+const palette = computed(() => {
+    const sombre = theme.current.value.dark;
+    return {
+        mode: sombre ? 'dark' : 'light',
+        encre: sombre ? '#ECECEE' : '#18181B',
+        gris: sombre ? '#8A8A93' : '#71717A',
+        ligne: sombre ? 'rgba(255,255,255,0.08)' : '#E4E4E7',
+        texte: sombre ? '#A1A1AA' : '#52525B',
+    };
+});
 
-const baseChartOptions = {
-    chart: {
-        background: 'transparent',
-        toolbar: { show: false },
-        animations: { enabled: false },
-        zoom: { enabled: false },
-        fontFamily: "'Inter Variable', system-ui, sans-serif",
-    },
-    theme: { mode: 'dark' },
-    dataLabels: { enabled: false },
-    stroke: { curve: 'smooth', width: 2 },
-    grid: { borderColor: '#232F4B', strokeDashArray: 3 },
-    tooltip: { theme: 'dark' },
-    legend: { labels: { colors: '#8D97B2' } },
-};
+const dataFont = "'JetBrains Mono Variable', monospace";
+const solidFill = { type: 'solid', opacity: 0.06 };
 
-const percentAxis = {
-    min: 0,
-    max: 100,
-    tickAmount: 4,
-    labels: { formatter: (v) => `${v.toFixed(0)}%`, style: { colors: '#8D97B2', fontFamily: "'JetBrains Mono Variable', monospace" } },
-};
+function baseChartOptions() {
+    const p = palette.value;
+    return {
+        chart: {
+            background: 'transparent',
+            toolbar: { show: false },
+            animations: { enabled: false },
+            zoom: { enabled: false },
+            fontFamily: "'Inter Variable', system-ui, sans-serif",
+        },
+        theme: { mode: p.mode },
+        dataLabels: { enabled: false },
+        stroke: { curve: 'smooth', width: 1.75 },
+        grid: { borderColor: p.ligne, strokeDashArray: 3 },
+        tooltip: { theme: p.mode },
+        legend: { labels: { colors: p.texte } },
+        xaxis: { categories: metrics.history.timestamps, labels: { show: false }, axisTicks: { show: false } },
+    };
+}
+
+function percentAxis() {
+    return {
+        min: 0,
+        max: 100,
+        tickAmount: 4,
+        labels: { formatter: (v) => `${v.toFixed(0)}%`, style: { colors: palette.value.texte, fontFamily: dataFont } },
+    };
+}
 
 const cpuChart = computed(() => ({
-    options: {
-        ...baseChartOptions,
-        colors: ['#35E0C2'],
-        fill: { type: 'gradient', gradient: { opacityFrom: 0.25, opacityTo: 0.02 } },
-        xaxis: { categories: metrics.history.timestamps, labels: { show: false }, axisTicks: { show: false } },
-        yaxis: percentAxis,
-    },
+    options: { ...baseChartOptions(), colors: [palette.value.encre], fill: solidFill, yaxis: percentAxis() },
     series: [{ name: 'CPU %', data: metrics.history.cpu }],
 }));
 
 const memoryChart = computed(() => ({
-    options: {
-        ...baseChartOptions,
-        colors: ['#4D8DFF'],
-        fill: { type: 'gradient', gradient: { opacityFrom: 0.25, opacityTo: 0.02 } },
-        xaxis: { categories: metrics.history.timestamps, labels: { show: false }, axisTicks: { show: false } },
-        yaxis: percentAxis,
-    },
+    options: { ...baseChartOptions(), colors: [palette.value.encre], fill: solidFill, yaxis: percentAxis() },
     series: [{ name: 'RAM %', data: metrics.history.memory }],
 }));
 
 const networkChart = computed(() => ({
     options: {
-        ...baseChartOptions,
-        colors: ['#3DDC84', '#FFB454'],
-        fill: { type: 'gradient', gradient: { opacityFrom: 0.3, opacityTo: 0.03 } },
-        xaxis: { categories: metrics.history.timestamps, labels: { show: false }, axisTicks: { show: false } },
+        ...baseChartOptions(),
+        colors: [palette.value.encre, palette.value.gris],
+        fill: solidFill,
+        stroke: { curve: 'smooth', width: 1.75, dashArray: [0, 4] },
         yaxis: {
             tickAmount: 4,
-            labels: { formatter: (v) => formatRate(v), style: { colors: '#8D97B2', fontFamily: "'JetBrains Mono Variable', monospace" } },
+            labels: { formatter: (v) => formatRate(v), style: { colors: palette.value.texte, fontFamily: dataFont } },
         },
     },
     series: [
         { name: 'Entrant', data: metrics.history.netIn },
         { name: 'Sortant', data: metrics.history.netOut },
+    ],
+}));
+
+rics.history.netOut },
     ],
 }));
 

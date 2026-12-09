@@ -108,7 +108,7 @@ useRealtime({
                             Restart
                         </v-btn>
                         <v-btn
-                            prepend-icon="mdi-reload" color="info" variant="tonal" size="small"
+                            prepend-icon="mdi-reload" variant="outlined" size="small"
                             @click="askConfirm(service, 'reload')"
                         >
                             Reload
