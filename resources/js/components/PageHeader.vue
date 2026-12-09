@@ -11,7 +11,7 @@ defineProps({
     <div class="d-flex align-center flex-wrap ga-3 mb-5">
         <div class="d-flex align-center ga-3">
             <v-avatar v-if="icon" color="surface-variant" rounded="lg" size="42">
-                <v-icon :icon="icon" color="primary" />
+                <v-icon :icon="icon" size="20" />
             </v-avatar>
             <div>
                 <h1 class="text-h5 pulse-display font-weight-bold">{{ title }}</h1>

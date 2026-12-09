@@ -71,7 +71,7 @@ useRealtime({
             subtitle="nginx, MySQL et PHP-FPM de la stack mawena/lnmp"
             icon="mdi-server-network"
         >
-            <v-btn prepend-icon="mdi-refresh" variant="tonal" :loading="loading" @click="fetchStatus">
+            <v-btn prepend-icon="mdi-refresh" variant="outlined" :loading="loading" @click="fetchStatus">
                 Rafraîchir
             </v-btn>
         </PageHeader>
@@ -102,13 +102,13 @@ useRealtime({
                     </v-card-text>
                     <v-card-actions v-if="canManage">
                         <v-btn
-                            prepend-icon="mdi-restart" color="warning" variant="tonal" size="small"
+                            prepend-icon="mdi-restart" variant="outlined" size="small"
                             @click="askConfirm(service, 'restart')"
                         >
                             Restart
                         </v-btn>
                         <v-btn
-                            prepend-icon="mdi-reload" color="info" variant="tonal" size="small"
+                            prepend-icon="mdi-reload" variant="outlined" size="small"
                             @click="askConfirm(service, 'reload')"
                         >
                             Reload

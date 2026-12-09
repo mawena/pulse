@@ -7,6 +7,20 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+## [0.2.0] - 2026-12-09
+
+### Modifié
+
+- Interface à la charte Graphite : thème clair et sombre (selon le système), gris neutres,
+  couleur réservée aux états, boutons principaux en aplat et secondaires en contour,
+  graphiques et jauges harmonisés, nouveau logo.
+- Icônes Lucide à la place de Material Design Icons (`@mdi/font` retiré).
+- Polices Inter et JetBrains Mono ; Space Grotesk retirée.
+
+### Corrigé
+
+- Axe du graphique réseau : « undefined/s » pour les débits inférieurs à 1 octet/s.
+
 ## [0.1.0] - 2026-11-17
 
 ### Ajouté
@@ -24,6 +38,7 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 - README propre au projet à la place du README par défaut de Laravel.
 
-[Non publié]: https://github.com/mawena/pulse/compare/v0.1.0...HEAD
+[Non publié]: https://github.com/mawena/pulse/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/mawena/pulse/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/mawena/pulse/compare/v0.0.1...v0.1.0
 [0.0.1]: https://github.com/mawena/pulse/releases/tag/v0.0.1

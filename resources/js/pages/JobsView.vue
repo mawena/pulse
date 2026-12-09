@@ -68,7 +68,7 @@ useRealtime({
             :subtitle="`${overview.counts.pending} en attente · ${overview.counts.reserved} en cours · ${overview.counts.failed} échoués`"
             icon="mdi-tray-full"
         >
-            <v-btn prepend-icon="mdi-refresh" variant="tonal" :loading="loading" @click="fetchJobs">
+            <v-btn prepend-icon="mdi-refresh" variant="outlined" :loading="loading" @click="fetchJobs">
                 Rafraîchir
             </v-btn>
         </PageHeader>
@@ -103,7 +103,7 @@ useRealtime({
                                 <span class="font-data text-caption">{{ value }}</span>
                             </template>
                             <template #item.reserved="{ value }">
-                                <v-chip size="x-small" :color="value ? 'info' : undefined">
+                                <v-chip size="x-small" :variant="value ? 'flat' : 'outlined'">
                                     {{ value ? 'en cours' : 'en attente' }}
                                 </v-chip>
                             </template>
@@ -141,7 +141,7 @@ useRealtime({
                             </template>
                             <template v-if="canRetry" #item.actions="{ item }">
                                 <v-btn
-                                    icon="mdi-restart" size="small" variant="text" color="warning"
+                                    icon="mdi-restart" size="small" variant="text"
                                     title="Relancer le job" @click="retryJob(item)"
                                 />
                             </template>

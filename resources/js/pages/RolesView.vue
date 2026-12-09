@@ -103,7 +103,7 @@ onMounted(fetchAll);
             :subtitle="`${roles.length} rôles · ${permissions.length} permissions (format CASL action/subject)`"
             icon="mdi-shield-account-outline"
         >
-            <v-btn color="primary" prepend-icon="mdi-shield-plus-outline" @click="openCreate">
+            <v-btn color="primary" variant="flat" prepend-icon="mdi-shield-plus-outline" @click="openCreate">
                 Nouveau rôle
             </v-btn>
         </PageHeader>
@@ -114,8 +114,7 @@ onMounted(fetchAll);
                     <v-card-item>
                         <template #prepend>
                             <v-avatar
-                                :color="role.is_super_admin ? 'error' : 'primary'"
-                                variant="tonal" rounded="lg"
+                                color="surface-variant" rounded="lg"
                             >
                                 <v-icon :icon="role.is_super_admin ? 'mdi-shield-crown-outline' : 'mdi-shield-account-outline'" />
                             </v-avatar>
@@ -129,7 +128,7 @@ onMounted(fetchAll);
                         </p>
                         <v-chip
                             v-if="role.is_super_admin"
-                            size="small" color="error" variant="tonal" prepend-icon="mdi-infinity"
+                            size="small" variant="outlined" prepend-icon="mdi-infinity"
                         >
                             Tous les droits (super-admin)
                         </v-chip>
@@ -137,7 +136,7 @@ onMounted(fetchAll);
                             <v-chip
                                 v-for="permission in role.permissions ?? []"
                                 :key="permission.id"
-                                size="x-small" class="mr-1 mb-1" variant="tonal" color="primary"
+                                size="x-small" class="mr-1 mb-1 font-data" variant="outlined"
                             >
                                 {{ permission.action }}/{{ permission.subject }}
                             </v-chip>

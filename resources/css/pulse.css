@@ -1,26 +1,48 @@
 /*
- * MawenaPulse — système de design « moniteur de signes vitaux »
- * Fond bleu-nuit à deux niveaux de panneaux bordés (look console),
- * accent teal ECG, données en monospace tabulaire.
+ * MawenaPulse — charte « Graphite » (sobre, gris neutres, sans couleur
+ * décorative ; la couleur est réservée aux états). Clair et sombre selon
+ * le thème du système. Données en monospace tabulaire.
  */
 
 :root {
-    --pulse-abyss: #0b1020;
-    --pulse-panel: #121a2f;
-    --pulse-panel-raised: #182238;
-    --pulse-border: #232f4b;
-    --pulse-accent: #35e0c2;
-    --pulse-ink: #e7ecf6;
-    --pulse-ink-dim: #8d97b2;
+    --bg: #f7f7f8;
+    --surface: #ffffff;
+    --surface-2: #efeff1;
+    --fg: #18181b;
+    --fg-muted: #52525b;
+    --subtle: #71717a;
+    --line: #e4e4e7;
+    --line-strong: #d4d4d8;
+    --success: #2f7d4f;
+    --warning: #b26b00;
+    --error: #c0392b;
+    --focus: rgba(24, 24, 27, 0.35);
+    --ease: cubic-bezier(0.2, 0, 0, 1);
 
-    --font-display: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
     --font-body: 'Inter Variable', system-ui, -apple-system, sans-serif;
     --font-data: 'JetBrains Mono Variable', ui-monospace, 'Cascadia Mono', monospace;
 }
 
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0e0e10;
+        --surface: #161618;
+        --surface-2: #1c1c1f;
+        --fg: #ececee;
+        --fg-muted: #a1a1aa;
+        --subtle: #8a8a93;
+        --line: rgba(255, 255, 255, 0.08);
+        --line-strong: rgba(255, 255, 255, 0.14);
+        --success: #4caf7a;
+        --warning: #d9a03f;
+        --error: #e5685c;
+        --focus: rgba(255, 255, 255, 0.35);
+    }
+}
+
 html {
-    background: var(--pulse-abyss);
-    scrollbar-color: var(--pulse-border) transparent;
+    background: var(--bg);
+    scrollbar-color: var(--line) transparent;
 }
 
 body {
@@ -41,7 +63,7 @@ body {
 .v-application .text-h6,
 .v-application .v-card-title,
 .pulse-display {
-    font-family: var(--font-display) !important;
+    font-family: var(--font-body) !important;
     letter-spacing: -0.01em !important;
 }
 
@@ -54,9 +76,9 @@ body {
 }
 
 .v-application code {
-    background: var(--pulse-panel-raised);
-    border: 1px solid var(--pulse-border);
-    border-radius: 4px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 8px;
     padding: 1px 6px;
     font-size: 0.8em;
 }
@@ -64,14 +86,14 @@ body {
 /* ---- Panneaux : bordures nettes plutôt qu'ombres ------------------------ */
 
 .v-card {
-    border: 1px solid var(--pulse-border) !important;
+    border: 1px solid var(--line) !important;
     background-clip: padding-box;
 }
 
 .v-navigation-drawer,
 .v-app-bar,
 .v-bottom-navigation {
-    border-color: var(--pulse-border) !important;
+    border-color: var(--line) !important;
 }
 
 /* ---- Métrique : tuile de valeur vitale ---------------------------------- */
@@ -87,47 +109,21 @@ body {
 .metric-unit {
     font-size: 0.55em;
     font-weight: 500;
-    color: var(--pulse-ink-dim);
+    color: var(--fg-muted);
     margin-left: 2px;
 }
 
-/* ---- Signature : battement LIVE ----------------------------------------- */
+/* ---- Indicateur de flux : point d'état fixe (pas de pulsation) -------- */
 
 .live-dot {
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: var(--pulse-accent);
-    box-shadow: 0 0 0 0 rgba(53, 224, 194, 0.5);
-    animation: pulse-beat 2.4s ease-out infinite;
+    background: var(--success);
 }
 
-@keyframes pulse-beat {
-    0% { box-shadow: 0 0 0 0 rgba(53, 224, 194, 0.55); }
-    45% { box-shadow: 0 0 0 7px rgba(53, 224, 194, 0); }
-    100% { box-shadow: 0 0 0 0 rgba(53, 224, 194, 0); }
-}
-
-/* Tracé ECG du logo : dessin en boucle */
-.ecg-path {
-    stroke-dasharray: 120;
-    stroke-dashoffset: 120;
-    animation: ecg-draw 3.2s linear infinite;
-}
-
-@keyframes ecg-draw {
-    0% { stroke-dashoffset: 120; opacity: 0.9; }
-    55% { stroke-dashoffset: 0; opacity: 1; }
-    75% { opacity: 1; }
-    100% { stroke-dashoffset: 0; opacity: 0.15; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .live-dot,
-    .ecg-path {
-        animation: none !important;
-        stroke-dashoffset: 0;
-    }
+.live-dot.is-degraded {
+    background: var(--warning);
 }
 
 /* ---- Ergonomie ---------------------------------------------------------- */
@@ -135,9 +131,9 @@ body {
 /* Focus clavier toujours visible — sauf dans les champs Vuetify,
    qui affichent déjà leur propre contour de focus. */
 :focus-visible {
-    outline: 2px solid var(--pulse-accent) !important;
+    outline: 2px solid var(--focus) !important;
     outline-offset: 2px;
-    border-radius: 4px;
+    border-radius: 8px;
 }
 
 .v-field :focus-visible,
@@ -148,12 +144,20 @@ body {
 /* Scrollbars discrètes */
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-thumb {
-    background: var(--pulse-border);
+    background: var(--line);
     border-radius: 8px;
     border: 2px solid transparent;
     background-clip: padding-box;
 }
 ::-webkit-scrollbar-track { background: transparent; }
+
+/* Transitions courtes, sans rebond */
+.v-btn,
+.v-list-item,
+.v-chip {
+    transition-duration: 140ms !important;
+    transition-timing-function: var(--ease) !important;
+}
 
 /* Lignes de tableau plus respirantes au doigt */
 .v-data-table td { min-height: 44px; }

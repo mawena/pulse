@@ -63,7 +63,7 @@ async function handleSubmit() {
                 <div class="d-flex flex-column align-center mb-6">
                     <PulseLogo :size="56" />
                     <h1 class="text-h5 pulse-display font-weight-bold mt-4">
-                        Mawena<span style="color:#35E0C2">Pulse</span>
+                        Mawena<span class="text-medium-emphasis">Pulse</span>
                     </h1>
                     <p class="text-body-2 text-medium-emphasis mt-1">
                         Les signes vitaux de votre serveur, en direct.
@@ -97,6 +97,7 @@ async function handleSubmit() {
                         <v-btn
                             type="submit"
                             color="primary"
+                            variant="flat"
                             block
                             size="large"
                             :loading="auth.loading"
@@ -113,7 +114,7 @@ async function handleSubmit() {
                         </div>
                         <v-btn
                             href="/auth/portier"
-                            variant="tonal"
+                            variant="outlined"
                             block
                             size="large"
                             prepend-icon="mdi-shield-lock-outline"

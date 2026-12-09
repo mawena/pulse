@@ -55,12 +55,23 @@ Déployé sur **[pulse.mawena.cloud](https://pulse.mawena.cloud)**.
   « Se connecter via Portier » (OpenID Connect, double facteur) en plus du mot
   de passe, pour les comptes Pulse existants. Voir [`docs/portier.md`](docs/portier.md).
 
+## Apparence
+
+Pulse suit la charte **Graphite** : gris neutres, sans bleu ni dégradé, la couleur
+étant réservée aux états (succès, avertissement, erreur). Le thème clair ou sombre suit
+le réglage du système. Textes en Inter, chiffres et code en JetBrains Mono, icônes
+[Lucide](https://lucide.dev) au trait. Actions principales en aplat, secondaires en contour.
+
+| Clair | Sombre |
+|---|---|
+| ![Tableau de bord, thème clair](docs/captures/tableau-clair.png) | ![Tableau de bord, thème sombre](docs/captures/tableau-sombre.png) |
+
 ## Stack technique
 
 | Couche | Technologies |
 |---|---|
 | Backend | PHP ≥ 8.3 · Laravel 13 · Sanctum · Laravel Reverb · [mawena/maravel](https://github.com/mawena/maravel) (RBAC + APIController) |
-| Frontend | Vue 3 · Vuetify 4 (thème sombre `pulseDark`) · Pinia · vue-router · ApexCharts · Laravel Echo (pusher-js) · Vite |
+| Frontend | Vue 3 · Vuetify 4 (charte Graphite, clair/sombre) · Lucide · Pinia · vue-router · ApexCharts · Laravel Echo (pusher-js) · Vite |
 | Système | `/proc`, `ps`, `df`, `systemctl` (wrappers sudo validés en production) |
 | Tests | Pest 4 |
 
