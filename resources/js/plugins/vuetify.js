@@ -1,7 +1,6 @@
 import 'vuetify/styles';
-import '@mdi/font/css/materialdesignicons.css';
 import { createVuetify } from 'vuetify';
-import { aliases, mdi } from 'vuetify/iconsets/mdi';
+import { aliases, lucide } from './lucide';
 
 /**
  * Vuetify — charte « Graphite » : gris neutres (zinc), l'accent est l'encre
@@ -12,9 +11,10 @@ const commun = { 'border-opacity': 1, 'medium-emphasis-opacity': 0.68 };
 
 export default createVuetify({
     icons: {
-        defaultSet: 'mdi',
+        // Lucide au trait (charte Graphite) ; les vues gardent les noms mdi-….
+        defaultSet: 'lucide',
         aliases,
-        sets: { mdi },
+        sets: { lucide },
     },
     theme: {
         defaultTheme: 'system',
@@ -63,7 +63,7 @@ export default createVuetify({
     },
     defaults: {
         VCard: { elevation: 0, rounded: 'lg' },
-        VBtn: { rounded: 'lg', style: 'text-transform: none; letter-spacing: 0;' },
+        VBtn: { rounded: 'lg', elevation: 0, style: 'text-transform: none; letter-spacing: 0;' },
         VTextField: { variant: 'outlined', density: 'comfortable' },
         VSelect: { variant: 'outlined', density: 'comfortable' },
         VChip: { rounded: 'lg' },

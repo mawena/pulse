@@ -97,6 +97,7 @@ async function handleSubmit() {
                         <v-btn
                             type="submit"
                             color="primary"
+                            variant="flat"
                             block
                             size="large"
                             :loading="auth.loading"
@@ -113,7 +114,7 @@ async function handleSubmit() {
                         </div>
                         <v-btn
                             href="/auth/portier"
-                            variant="tonal"
+                            variant="outlined"
                             block
                             size="large"
                             prepend-icon="mdi-shield-lock-outline"

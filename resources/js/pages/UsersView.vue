@@ -148,7 +148,7 @@ onMounted(() => {
             :subtitle="`${total} compte${total > 1 ? 's' : ''} — accès contrôlé par rôles`"
             icon="mdi-account-group-outline"
         >
-            <v-btn color="primary" prepend-icon="mdi-account-plus" @click="openCreate">
+            <v-btn color="primary" variant="flat" prepend-icon="mdi-account-plus" @click="openCreate">
                 Nouvel utilisateur
             </v-btn>
         </PageHeader>
@@ -176,7 +176,7 @@ onMounted(() => {
                         <v-chip
                             v-for="role in item.roles ?? []" :key="role.id"
                             size="x-small" class="mr-1"
-                            :color="role.is_super_admin ? 'error' : 'primary'"
+                            :variant="role.is_super_admin ? 'flat' : 'outlined'"
                         >
                             {{ role.label ?? role.name }}
                         </v-chip>

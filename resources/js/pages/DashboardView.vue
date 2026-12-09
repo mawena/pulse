@@ -10,7 +10,9 @@ import { formatBytes, formatRate, formatUptime } from '@/lib/format';
 // le dashboard se contente de lire le store.
 const metrics = useMetricsStore();
 
-const snap =// Charte « Graphite » : séries à l'encre et en gris, aplats légers, sans
+const snap = computed(() => metrics.snapshot);
+
+// Charte « Graphite » : séries à l'encre et en gris, aplats légers, sans
 // dégradé ; les couleurs suivent le thème actif (clair ou sombre).
 const theme = useTheme();
 const palette = computed(() => {
@@ -83,10 +85,6 @@ const networkChart = computed(() => ({
     ],
 }));
 
-rics.history.netOut },
-    ],
-}));
-
 function usageColor(percent) {
     if (percent >= 90) return 'error';
     if (percent >= 70) return 'warning';
@@ -144,8 +142,7 @@ const vitals = computed(() => {
             <v-chip
                 v-if="snap"
                 prepend-icon="mdi-clock-outline"
-                variant="tonal"
-                color="success"
+                variant="outlined"
                 class="font-data"
             >
                 up {{ formatUptime(snap.system.uptime_seconds) }}
@@ -162,7 +159,7 @@ const vitals = computed(() => {
                 <v-col v-for="vital in vitals" :key="vital.key" cols="6" md="3">
                     <v-card class="pa-4 h-100">
                         <div class="d-flex align-center ga-2 mb-2">
-                            <v-icon :icon="vital.icon" size="18" color="primary" />
+                            <v-icon :icon="vital.icon" size="16" class="text-medium-emphasis" />
                             <span class="text-caption text-medium-emphasis text-truncate">{{ vital.label }}</span>
                         </div>
 
@@ -183,11 +180,11 @@ const vitals = computed(() => {
                         <template v-else>
                             <div class="d-flex flex-column ga-1 font-data">
                                 <div class="d-flex align-center ga-1">
-                                    <v-icon icon="mdi-arrow-down-thin" color="success" size="20" />
+                                    <v-icon icon="mdi-arrow-down-thin" size="18" class="text-medium-emphasis" />
                                     <span class="metric-value" style="font-size: 1.1rem">{{ formatRate(metrics.netRate.in) }}</span>
                                 </div>
                                 <div class="d-flex align-center ga-1">
-                                    <v-icon icon="mdi-arrow-up-thin" color="warning" size="20" />
+                                    <v-icon icon="mdi-arrow-up-thin" size="18" class="text-medium-emphasis" />
                                     <span class="metric-value" style="font-size: 1.1rem">{{ formatRate(metrics.netRate.out) }}</span>
                                 </div>
                             </div>
@@ -234,7 +231,7 @@ const vitals = computed(() => {
                 <v-col cols="12" lg="6">
                     <v-card class="pa-1 h-100">
                         <v-card-title class="text-subtitle-2">
-                            <v-icon icon="mdi-harddisk" size="18" class="mr-2" color="primary" />Disques
+                            <v-icon icon="mdi-harddisk" size="16" class="mr-2 text-medium-emphasis" />Disques
                         </v-card-title>
                         <v-card-text>
                             <div v-for="disk in snap.disks" :key="disk.mount" class="mb-4">

@@ -151,13 +151,13 @@ async function handleLogout() {
             <v-list density="comfortable">
                 <v-list-item :title="auth.user?.name" :subtitle="auth.user?.email">
                     <template #prepend>
-                        <v-avatar color="primary" size="36">
+                        <v-avatar color="surface-variant" size="36">
                             <span class="text-caption font-weight-bold">{{ initials }}</span>
                         </v-avatar>
                     </template>
                 </v-list-item>
                 <v-list-item>
-                    <v-chip size="small" color="primary" variant="tonal" prepend-icon="mdi-shield-account-outline">
+                    <v-chip size="small" variant="outlined" prepend-icon="mdi-shield-account-outline">
                         {{ roleLabel }}
                     </v-chip>
                 </v-list-item>

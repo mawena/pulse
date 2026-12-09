@@ -11,3 +11,12 @@ Le suivi détaillé des phases initiales est dans [`ai/tracker.md`](ai/tracker.m
 - [x] Documentation (`docs/portier.md`, README, `.env.example`)
 - [ ] Déclarer le client `pulse` dans Portier et renseigner le secret en production (Charles)
 - [ ] Déployer et activer `PORTIER_ACTIF=true` en production (Charles)
+
+## Phase — Charte Graphite (0.2.0)
+- [x] Thème Vuetify clair et sombre aux jetons Graphite, choix selon le système
+- [x] Polices Inter et JetBrains Mono (Space Grotesk retirée)
+- [x] Icônes Lucide par un jeu d'icônes Vuetify (`resources/js/plugins/lucide.js`), `@mdi/font` retiré
+- [x] Toutes les vues : couleur réservée aux états, boutons principaux en aplat, secondaires en contour
+- [x] Graphiques et jauges aux couleurs de la charte
+- [x] Correction de l'axe réseau (« undefined/s » sous 1 octet/s)
+- [x] Vérification en clair et en sombre (captures Playwright)

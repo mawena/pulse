@@ -97,7 +97,7 @@ useRealtime({
                 v-model="autoRefresh" label="Temps réel"
                 density="compact" hide-details color="primary"
             />
-            <v-btn prepend-icon="mdi-refresh" variant="tonal" :loading="loading" @click="fetchProcesses">
+            <v-btn prepend-icon="mdi-refresh" variant="outlined" :loading="loading" @click="fetchProcesses">
                 Rafraîchir
             </v-btn>
         </PageHeader>

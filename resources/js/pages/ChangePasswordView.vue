@@ -56,7 +56,7 @@ async function handleLogout() {
                 </div>
                 <v-card class="pa-4">
                     <v-card-title class="text-center pulse-display">
-                        <v-icon icon="mdi-lock-reset" :color="isForced ? 'warning' : 'primary'" size="36" class="mb-2 d-block mx-auto" />
+                        <v-icon icon="mdi-lock-reset" :color="isForced ? 'warning' : undefined" size="36" class="mb-2 d-block mx-auto" />
                         {{ isForced ? 'Nouveau mot de passe requis' : 'Changer le mot de passe' }}
                     </v-card-title>
                     <v-card-subtitle class="text-center mb-4 text-wrap">
@@ -99,6 +99,7 @@ async function handleLogout() {
                             <v-btn
                                 type="submit"
                                 color="primary"
+                                variant="flat"
                                 block
                                 size="large"
                                 :loading="auth.loading"
