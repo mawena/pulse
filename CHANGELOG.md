@@ -7,6 +7,27 @@ et le projet suit le [versionnage sémantique](https://semver.org/lang/fr/).
 
 ## [Non publié]
 
+## [0.3.0] - 2026-12-14
+
+### Ajouté
+
+- **Vraie 404** : seules les adresses de vue-router répondent 200 (`SpaController`) ; le reste
+  (`/.env`, `/.git/config`, `/api/inconnu`…) reçoit une 404, avec une page d'erreur soignée aux
+  jetons Graphite (404, 419, 429, 500, 503) et une page statique `public/erreur.html` quand
+  PHP-FPM est indisponible.
+- **Application privée** : `robots.txt` en `Disallow: /`, `noindex`, description et balises Open
+  Graph / Twitter Card (image 1200 x 630) pour l'aperçu du lien de connexion.
+- **Favicon complet** : SVG, ICO réel, apple-touch-icon, icônes 192/512 et `manifest.webmanifest`.
+- **Sauvegarde MySQL quotidienne** vers la Storage Box (`deploy/pulse-sauvegarde`, timer systemd,
+  30 jours conservés) avec essai de restauration (`pulse-sauvegarde --essai`).
+- Configuration nginx de référence (`deploy/nginx/pulse.mawena.cloud.conf`, copie de la
+  production) : HSTS, CSP (WebSocket Reverb autorisé), `nosniff`, anti-iframe, fichiers cachés en
+  404, gzip, cache long des assets.
+
+### Modifié
+
+- Une adresse inconnue ne renvoie plus la page de l'application avec un code 200.
+
 ## [0.2.0] - 2026-12-09
 
 ### Modifié

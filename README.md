@@ -167,6 +167,17 @@ sudo systemctl daemon-reload && sudo systemctl enable --now pulse-reverb pulse-s
 > `BROADCAST_CONNECTION=reverb` et adaptez `PULSE_SERVICE_PHP_FPM` à la version
 > PHP installée.
 
+## Mise en ligne et sauvegardes
+
+- **nginx** : `deploy/nginx/pulse.mawena.cloud.conf` est la copie de la configuration de production
+  (en-têtes de sécurité, CSP, fichiers cachés en 404, gzip, cache de `/build/`, proxy WebSocket `/app/`).
+- **404** : ajouter une page Vue = ajouter son chemin dans `SpaController::ROUTES`.
+- **Sauvegardes** : `deploy/pulse-sauvegarde` (+ `.service` et `.timer`) dumpe la base MySQL chaque
+  nuit vers `storagebox:pulse/sauvegardes` (30 jours). Installation : script dans `/usr/local/sbin`,
+  unités dans `/etc/systemd/system`, `systemctl enable --now pulse-sauvegarde.timer`. Essai de
+  restauration sans toucher à la production : `pulse-sauvegarde --essai` (en root).
+  Restaurer : `gunzip -c pulse-AAAAMMJJ-HHMMSS.sql.gz | mysql <base>`.
+
 ## Structure du projet
 
 ```
